@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="../CSS/map.css">
 </head>
 <body>
-
   <header class="site-header">
     <a href="../index.html" class="brand" id="brand-link">
       <img src="../IMGs/logo.png" alt="Japan Trails Logo" class="brand-logo">
@@ -29,7 +28,7 @@
   </nav>
 
   <main class="map-workspace">
-    <!-- Left Sidebar: Search & Category Filters + Displayed Attractions -->
+    <!-- SIDEBAR s -->
     <aside class="map-sidebar" aria-label="Attractions List and Filters">
       <div class="sidebar-controls">
         <div class="sidebar-search">
@@ -180,7 +179,7 @@
       </div>
     </aside>
 
-    <!-- Right Panel: Zoomable/Pannable Map + Non-linking Pins + Hoverable Name Links -->
+    <!-- MAP-->
     <section class="map-panel" id="map-panel" aria-label="Japan Attractions Map">
         <div class="map-zoom-controls" aria-label="Map Zoom Controls">
             <button type="button" id="zoom-in-btn" class="zoom-btn" title="Zoom In" aria-label="Zoom In">+</button>
@@ -192,13 +191,11 @@
             <div class="map-canvas" id="map-canvas">
                 <img src="../IMGs/Japan.svg" alt="Map of Japan" class="map-base-img">
 
-                <!-- Kyushu (bottom-left island) -->
                 <div class="map-marker" data-category="Nature" data-gem="true" style="top: 89.1%; left: 5.4%;">
                     <a href="attractions/takachiho-gorge.html" class="pin-label">Takachiho Gorge</a>
                     <span class="pin-dot" aria-hidden="true"></span>
                 </div>
 
-                <!-- Setouchi & Western Honshu -->
                 <div class="map-marker" data-category="Urban" data-gem="true" style="top: 76.5%; left: 43.0%;">
                     <a href="attractions/naoshima.html" class="pin-label">Naoshima</a>
                     <span class="pin-dot" aria-hidden="true"></span>
@@ -219,7 +216,6 @@
                     <span class="pin-dot" aria-hidden="true"></span>
                 </div>
 
-                <!-- Kansai -->
                 <div class="map-marker" data-category="Nature" data-gem="true" style="top: 69.9%; left: 62.8%;">
                     <a href="attractions/shirahama-beach.html" class="pin-label">Shirahama Beach</a>
                     <span class="pin-dot" aria-hidden="true"></span>
@@ -245,7 +241,6 @@
                     <span class="pin-dot" aria-hidden="true"></span>
                 </div>
 
-                <!-- Fuji & Kanto -->
                 <div class="map-marker" data-category="Viewpoint" style="top: 67.6%; left: 65.4%;">
                     <a href="attractions/lake-kawaguchiko.html" class="pin-label">Kawaguchiko</a>
                     <span class="pin-dot" aria-hidden="true"></span>
@@ -281,7 +276,7 @@
 
   <script>
     (function () {
-        // 1. Sidebar Search & Category Filtering
+        // Search and Filtering Functionality
         const searchInput = document.getElementById("map-search");
         const clearBtn = document.getElementById("map-clear-btn");
         const filterPills = document.querySelectorAll(".filter-pill");
@@ -337,7 +332,7 @@
             });
         });
 
-        // 2. Right-Panel Map Zoom & Drag Pan (Pins stay inside .map-canvas)
+        // Map functions
         const viewport = document.getElementById("map-viewport");
         const canvas = document.getElementById("map-canvas");
         const zoomInBtn = document.getElementById("zoom-in-btn");
