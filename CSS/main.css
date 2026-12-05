@@ -1,0 +1,124 @@
+:root {
+  --PrimaryC: #C54040;
+  --SecondaryC: #7D2424;
+  --ContrastC: #29292A;
+  --LightC: #F0F0F0;
+
+  --font-display: "Oswald", sans-serif;
+  --font-body: system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ContrastC);
+  background: var(--LightC);
+  line-height: 1.5;
+}
+
+body > :not(header):not(nav):not(footer):not(.site-footer) {
+  flex: 1 0 auto;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Header (--PrimaryC) */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.5rem;
+  background: var(--PrimaryC);
+  color: white;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: white;
+}
+
+.brand-logo {
+  height: 40px;
+  width: auto;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Navigation (--SecondaryC) */
+.site-nav {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0 1.5rem;
+  background: var(--SecondaryC);
+  overflow-x: auto;
+}
+
+.nav-link {
+  display: inline-block;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: oklch(from var(--LightC) l c h / 0.8);
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: white;
+}
+
+.nav-link.is-active {
+  color: white;
+  border-bottom-color: var(--LightC);
+  background: oklch(from var(--SecondaryC) calc(l - 0.05) c h);
+}
+
+/* Footer (--ContrastC) */
+.site-footer {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--ContrastC);
+  color: var(--LightC);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .site-nav {
+    padding: 0 1rem;
+  }
+}

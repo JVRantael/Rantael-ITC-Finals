@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Japan Trails</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="CSS/main.css">
+  <link rel="stylesheet" href="CSS/home.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand" id="brand-link">
+      <img src="IMGs/logo.png" alt="Japan Trails Logo" class="brand-logo">
+      <span class="brand-name">JAPAN TRAILS</span>
+    </a>
+  </header>
+
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html" class="nav-link is-active" aria-current="page">Home</a>
+    <a href="HTML/map.html" class="nav-link">Map</a>
+    <a href="HTML/routes.html" class="nav-link">Routes</a>
+    <a href="HTML/gallery.html" class="nav-link">Gallery</a>
+    <a href="HTML/about.html" class="nav-link">About</a>
+    <a href="HTML/contact.html" class="nav-link">Contact</a>
+  </nav>
+
+  <main>
+    <!-- 1. Welcome Hero Image with Text -->
+    <section class="hero" aria-label="Welcome">
+      <img src="IMGs/hero-japan.jpg" alt="Mount Fuji and traditional pagoda at sunrise" class="hero-img">
+      <div class="hero-overlay">
+        <p class="hero-kicker">DISCOVER JAPAN</p>
+        <h1>ICONIC LANDMARKS &amp; QUIET CORNERS</h1>
+        <p class="hero-sub">Explore curated destinations across Japan, from timeless shrines to coastal hidden gems.</p>
+      </div>
+    </section>
+
+    <!-- 2. Popular Places Carousel -->
+    <section class="home-section" aria-labelledby="popular-heading">
+      <div class="section-head">
+        <h2 id="popular-heading">POPULAR PLACES</h2>
+        <p>Japan's most celebrated landmarks and city icons</p>
+      </div>
+      <div class="carousel-track">
+        <a href="HTML/attractions/fushimi-inari.html" class="carousel-card">
+          <img src="IMGs/attractions/fushimi-inari/01.jpg">
+          <div class="card-caption">
+            <h3>FUSHIMI INARI SHRINE</h3>
+            <span>Kyoto &bull; Heritage</span>
+          </div>
+        </a>
+        <a href="HTML/attractions/shibuya-crossing.html" class="carousel-card">
+          <img src="IMGs/attractions/shibuya-crossing/01.jpg">
+          <div class="card-caption">
+            <h3>SHIBUYA CROSSING</h3>
+            <span>Tokyo &bull; Urban</span>
+          </div>
+        </a>
+        <a href="HTML/attractions/chureito-pagoda.html" class="carousel-card">
+          <img src="IMGs/attractions/chureito-pagoda/01.jpg">
+          <div class="card-caption">
+            <h3>CHUREITO PAGODA</h3>
+            <span>Yamanashi &bull; Viewpoint</span>
+          </div>
+        </a>
+        <a href="HTML/attractions/dotonbori.html" class="carousel-card">
+          <img src="IMGs/attractions/dotonbori/01.jpg">
+          <div class="card-caption">
+            <h3>DOTONBORI</h3>
+            <span>Osaka &bull; Food</span>
+          </div>
+        </a>
+        <a href="HTML/attractions/arashiyama-grove.html" class="carousel-card">
+          <img src="IMGs/attractions/arashiyama-grove/01.jpg">
+          <div class="card-caption">
+            <h3>ARASHIYAMA BAMBOO GROVE</h3>
+            <span>Kyoto &bull; Nature</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. Categories Carousel -->
+    <section class="home-section" aria-labelledby="categories-heading">
+      <div class="section-head">
+        <h2 id="categories-heading">EXPLORE BY CATEGORY</h2>
+        <p>Browse the interactive map by travel style</p>
+      </div>
+      <div class="carousel-track">
+        <a href="HTML/map.html" class="carousel-card category-card">
+          <img src="IMGs/attractions/chureito-pagoda/03.jpg">
+          <div class="card-caption">
+            <h3>HERITAGE</h3>
+            <span>Temples, shrines &amp; historic villages</span>
+          </div>
+        </a>
+        <a href="HTML/map.html" class="carousel-card category-card">
+          <img src="IMGs/attractions/nara-park/03.jpg">
+          <div class="card-caption">
+            <h3>NATURE</h3>
+            <span>Bamboo groves, gorges &amp; coastal dunes</span>
+          </div>
+        </a>
+        <a href="HTML/map.html" class="carousel-card category-card">
+          <img src="IMGs/attractions/shibuya-crossing/02.jpg">
+          <div class="card-caption">
+            <h3>URBAN</h3>
+            <span>City skylines &amp; neighborhood districts</span>
+          </div>
+        </a>
+        <a href="HTML/map.html" class="carousel-card category-card">
+          <img src="IMGs/attractions/lake-kawaguchiko/02.jpg">
+          <div class="card-caption">
+            <h3>VIEWPOINT</h3>
+            <span>Panoramic peaks &amp; postcard vistas</span>
+          </div>
+        </a>
+        <a href="HTML/map.html" class="carousel-card category-card">
+          <img src="IMGs/attractions/dotonbori/03.jpg">
+          <div class="card-caption">
+            <h3>FOOD</h3>
+            <span>Street food, ramen &amp; regional specialties</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. Hidden Gems Carousel -->
+    <section class="home-section" aria-labelledby="gems-heading">
+      <div class="section-head">
+        <h2 id="gems-heading">HIDDEN GEMS</h2>
+        <p>Lesser-known regional spots off the main tourist trail</p>
+      </div>
+      <div class="carousel-track">
+        <a href="HTML/attractions/takachiho-gorge.html" class="carousel-card">
+          <img src="IMGs/attractions/takachiho-gorge/01.jpg" alt="Takachiho Gorge river and cliffs in Miyazaki">
+          <div class="card-caption">
+            <h3>TAKACHIHO GORGE</h3>
+            <span>Miyazaki &bull; Nature</span>
+          </div>
+        </a>
+        <a href="HTML/attractions/kurashiki-bikan.html" class="carousel-card">
+          <img src="IMGs/attractions/kurashiki-bikan/01.jpg" alt="Kurashiki Bikan Historical Quarter canal">
+          <div class="card-caption">
+            <h3>KURASHIKI BIKAN QUARTER</h3>
+            <span>Okayama &bull; Heritage</span>
+          </div>
+        </a>
+        <a href="HTML/attractions/tottori-dunes.html" class="carousel-card">
+          <img src="IMGs/attractions/tottori-dunes/01.jpg" alt="Tottori Sand Dunes overlooking the Sea of Japan">
+          <div class="card-caption">
+            <h3>TOTTORI SAND DUNES</h3>
+            <span>Tottori &bull; Viewpoint</span>
+          </div>
+        </a>
+        <a href="HTML/attractions/naoshima.html" class="carousel-card">
+          <img src="IMGs/attractions/naoshima/01.jpg" alt="Naoshima coastal art spot in Kagawa">
+          <div class="card-caption">
+            <h3>NAOSHIMA</h3>
+            <span>Kagawa &bull; Urban</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. Bottom See Map CTA -->
+    <div class="home-cta">
+      <a href="HTML/map.html" class="btn-primary">SEE FULL INTERACTIVE MAP</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Japan Trails. Curated Regional &amp; Cultural Guide.</p>
+  </footer>
+
+</body>
+</html>

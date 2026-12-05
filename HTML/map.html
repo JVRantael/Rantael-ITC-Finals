@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Map - Japan Trails</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/main.css">
+  <link rel="stylesheet" href="../CSS/map.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="../index.html" class="brand" id="brand-link">
+      <img src="../IMGs/logo.png" alt="Japan Trails Logo" class="brand-logo">
+      <span class="brand-name">JAPAN TRAILS</span>
+    </a>
+  </header>
+
+  <nav class="site-nav" aria-label="Primary">
+    <a href="../index.html" class="nav-link">Home</a>
+    <a href="map.html" class="nav-link is-active" aria-current="page">Map</a>
+    <a href="routes.html" class="nav-link">Routes</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+  </nav>
+
+  <main class="map-workspace">
+    <!-- Left Sidebar: Search & Category Filters + Displayed Attractions -->
+    <aside class="map-sidebar" aria-label="Attractions List and Filters">
+      <div class="sidebar-controls">
+        <div class="sidebar-search">
+          <input
+            type="search"
+            id="map-search"
+            class="sidebar-search-input"
+            placeholder="Search place, city, or category..."
+            aria-label="Search attractions">
+          <button type="button" id="map-clear-btn" class="sidebar-search-btn" aria-label="Clear search">
+            &times;
+          </button>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filter by category">
+          <button type="button" class="filter-pill is-active" data-category="all">All</button>
+          <button type="button" class="filter-pill" data-category="Heritage">Heritage</button>
+          <button type="button" class="filter-pill" data-category="Nature">Nature</button>
+          <button type="button" class="filter-pill" data-category="Urban">Urban</button>
+          <button type="button" class="filter-pill" data-category="Viewpoint">Viewpoint</button>
+          <button type="button" class="filter-pill" data-category="Food">Food</button>
+          <button type="button" class="filter-pill" data-category="Hidden Gems">Hidden Gems</button>
+        </div>
+
+        <p class="filter-status" id="filter-status">Category: <strong>All</strong> &bull; Showing <span id="visible-count">15</span> of 15</p>
+      </div>
+
+      <div class="sidebar-list" id="sidebar-list">
+        <a href="attractions/fushimi-inari.html" class="sidebar-card" data-category="Heritage" data-search="fushimi inari shrine kyoto heritage popular">
+          <img src="../IMGs/attractions/fushimi-inari/01.jpg" alt="Fushimi Inari Shrine">
+          <div class="sidebar-card-text">
+            <h2>FUSHIMI INARI SHRINE</h2>
+            <span>Heritage &bull; Kyoto</span>
+          </div>
+        </a>
+
+        <a href="attractions/shibuya-crossing.html" class="sidebar-card" data-category="Urban" data-search="shibuya crossing tokyo urban popular">
+          <img src="../IMGs/attractions/shibuya-crossing/01.jpg" alt="Shibuya Crossing">
+          <div class="sidebar-card-text">
+            <h2>SHIBUYA CROSSING</h2>
+            <span>Urban &bull; Tokyo</span>
+          </div>
+        </a>
+
+        <a href="attractions/chureito-pagoda.html" class="sidebar-card" data-category="Viewpoint" data-search="chureito pagoda yamanashi viewpoint fuji popular">
+          <img src="../IMGs/attractions/chureito-pagoda/01.jpg" alt="Chureito Pagoda">
+          <div class="sidebar-card-text">
+            <h2>CHUREITO PAGODA</h2>
+            <span>Viewpoint &bull; Yamanashi</span>
+          </div>
+        </a>
+
+        <a href="attractions/dotonbori.html" class="sidebar-card" data-category="Food" data-search="dotonbori osaka food popular">
+          <img src="../IMGs/attractions/dotonbori/01.jpg" alt="Dotonbori">
+          <div class="sidebar-card-text">
+            <h2>DOTONBORI</h2>
+            <span>Food &bull; Osaka</span>
+          </div>
+        </a>
+
+        <a href="attractions/arashiyama-grove.html" class="sidebar-card" data-category="Nature" data-search="arashiyama bamboo grove kyoto nature popular">
+          <img src="../IMGs/attractions/arashiyama-grove/01.jpg" alt="Arashiyama Bamboo Grove">
+          <div class="sidebar-card-text">
+            <h2>ARASHIYAMA BAMBOO GROVE</h2>
+            <span>Nature &bull; Kyoto</span>
+          </div>
+        </a>
+
+        <a href="attractions/tsukiji-outer-market.html" class="sidebar-card" data-category="Food" data-search="tsukiji outer market tokyo food popular">
+          <img src="../IMGs/attractions/tsukiji-outer-market/01.jpg" alt="Tsukiji Outer Market">
+          <div class="sidebar-card-text">
+            <h2>TSUKIJI OUTER MARKET</h2>
+            <span>Food &bull; Tokyo</span>
+          </div>
+        </a>
+
+        <a href="attractions/nara-park.html" class="sidebar-card" data-category="Nature" data-search="nara park deer nature popular">
+          <img src="../IMGs/attractions/nara-park/01.jpg" alt="Nara Park">
+          <div class="sidebar-card-text">
+            <h2>NARA PARK</h2>
+            <span>Nature &bull; Nara</span>
+          </div>
+        </a>
+
+        <a href="attractions/himeji-castle.html" class="sidebar-card" data-category="Heritage" data-search="himeji castle hyogo heritage popular">
+          <img src="../IMGs/attractions/himeji-castle/01.jpg" alt="Himeji Castle">
+          <div class="sidebar-card-text">
+            <h2>HIMEJI CASTLE</h2>
+            <span>Heritage &bull; Hyogo</span>
+          </div>
+        </a>
+
+        <a href="attractions/senso-ji.html" class="sidebar-card" data-category="Heritage" data-search="senso-ji temple asakusa tokyo heritage popular">
+          <img src="../IMGs/attractions/senso-ji/01.jpg" alt="Senso-ji Temple">
+          <div class="sidebar-card-text">
+            <h2>SENSO-JI TEMPLE</h2>
+            <span>Heritage &bull; Tokyo</span>
+          </div>
+        </a>
+
+        <a href="attractions/lake-kawaguchiko.html" class="sidebar-card" data-category="Viewpoint" data-search="lake kawaguchiko yamanashi viewpoint fuji popular">
+          <img src="../IMGs/attractions/lake-kawaguchiko/01.jpg" alt="Lake Kawaguchiko">
+          <div class="sidebar-card-text">
+            <h2>LAKE KAWAGUCHIKO</h2>
+            <span>Viewpoint &bull; Yamanashi</span>
+          </div>
+        </a>
+
+        <a href="attractions/takachiho-gorge.html" class="sidebar-card" data-category="Nature" data-gem="true" data-search="takachiho gorge miyazaki nature hidden gem">
+          <img src="../IMGs/attractions/takachiho-gorge/01.jpg" alt="Takachiho Gorge">
+          <div class="sidebar-card-text">
+            <h2>TAKACHIHO GORGE</h2>
+            <span>Nature &bull; Miyazaki (Hidden Gem)</span>
+          </div>
+        </a>
+
+        <a href="attractions/kurashiki-bikan.html" class="sidebar-card" data-category="Heritage" data-gem="true" data-search="kurashiki bikan quarter okayama heritage hidden gem">
+          <img src="../IMGs/attractions/kurashiki-bikan/01.jpg" alt="Kurashiki Bikan Quarter">
+          <div class="sidebar-card-text">
+            <h2>KURASHIKI BIKAN QUARTER</h2>
+            <span>Heritage &bull; Okayama (Hidden Gem)</span>
+          </div>
+        </a>
+
+        <a href="attractions/tottori-dunes.html" class="sidebar-card" data-category="Viewpoint" data-gem="true" data-search="tottori sand dunes viewpoint hidden gem">
+          <img src="../IMGs/attractions/tottori-dunes/01.jpg" alt="Tottori Sand Dunes">
+          <div class="sidebar-card-text">
+            <h2>TOTTORI SAND DUNES</h2>
+            <span>Viewpoint &bull; Tottori (Hidden Gem)</span>
+          </div>
+        </a>
+
+        <a href="attractions/naoshima.html" class="sidebar-card" data-category="Urban" data-gem="true" data-search="naoshima kagawa art urban hidden gem">
+          <img src="../IMGs/attractions/naoshima/01.jpg" alt="Naoshima">
+          <div class="sidebar-card-text">
+            <h2>NAOSHIMA</h2>
+            <span>Urban &bull; Kagawa (Hidden Gem)</span>
+          </div>
+        </a>
+
+        <a href="attractions/shirahama-beach.html" class="sidebar-card" data-category="Nature" data-gem="true" data-search="shirahama beach wakayama nature hidden gem">
+          <img src="../IMGs/attractions/shirahama-beach/01.jpg" alt="Shirahama Beach">
+          <div class="sidebar-card-text">
+            <h2>SHIRAHAMA BEACH</h2>
+            <span>Nature &bull; Wakayama (Hidden Gem)</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Right Panel: Zoomable/Pannable Map + Non-linking Pins + Hoverable Name Links -->
+    <section class="map-panel" id="map-panel" aria-label="Japan Attractions Map">
+        <div class="map-zoom-controls" aria-label="Map Zoom Controls">
+            <button type="button" id="zoom-in-btn" class="zoom-btn" title="Zoom In" aria-label="Zoom In">+</button>
+            <button type="button" id="zoom-out-btn" class="zoom-btn" title="Zoom Out" aria-label="Zoom Out">&minus;</button>
+            <button type="button" id="zoom-reset-btn" class="zoom-btn zoom-reset" title="Reset Zoom">100%</button>
+        </div>
+
+        <div class="map-viewport" id="map-viewport">
+            <div class="map-canvas" id="map-canvas">
+                <img src="../IMGs/Japan.svg" alt="Map of Japan" class="map-base-img">
+
+                <!-- Kyushu (bottom-left island) -->
+                <div class="map-marker" data-category="Nature" data-gem="true" style="top: 89.1%; left: 5.4%;">
+                    <a href="attractions/takachiho-gorge.html" class="pin-label">Takachiho Gorge</a>
+                    <span class="pin-dot" aria-hidden="true"></span>
+                </div>
+
+                <!-- Setouchi & Western Honshu -->
+                <div class="map-marker" data-category="Urban" data-gem="true" style="top: 76.5%; left: 43.0%;">
+                    <a href="attractions/naoshima.html" class="pin-label">Naoshima</a>
+                    <span class="pin-dot" aria-hidden="true"></span>
+                </div>
+
+                <div class="map-marker" data-category="Heritage" data-gem="true" style="top: 74.5%; left: 41.5%;">
+                    <a href="attractions/kurashiki-bikan.html" class="pin-label">Kurashiki</a>
+                    <span class="pin-dot" aria-hidden="true"></span>
+                </div>
+
+                <div class="map-marker" data-category="Heritage" style="top: 73.2%; left: 36.5%;">
+                    <a href="attractions/himeji-castle.html" class="pin-label">Himeji Castle</a>
+                    <span class="pin-dot" aria-hidden="true"></span>
+                </div>
+
+                <div class="map-marker" data-category="Viewpoint" data-gem="true" style="top: 69.3%; left: 31.6%;">
+                    <a href="attractions/tottori-dunes.html" class="pin-label">Tottori Dunes</a>
+                    <span class="pin-dot" aria-hidden="true"></span>
+                </div>
+
+                <!-- Kansai -->
+                <div class="map-marker" data-category="Nature" data-gem="true" style="top: 69.9%; left: 62.8%;">
+                    <a href="attractions/shirahama-beach.html" class="pin-label">Shirahama Beach</a>
+                    <span class="pin-dot" aria-hidden="true"></span>
+                </div>
+
+                <div class="map-marker" data-category="Food" style="top: 74.4%; left: 42.5%;">
+                    <a href="attractions/dotonbori.html" class="pin-label">Dotonbori</a>
+                    <span class="pin-dot" aria-hidden="true"></span>
+                </div>
+
+                <div class="map-marker" data-category="Nature" style="top: 74.2%; left: 44.4%;">
+                    <span class="pin-dot" aria-hidden="true"></span>
+                    <a href="attractions/nara-park.html" class="pin-label">Nara Park</a>
+                </div>
+
+                <div class="map-marker" data-category="Heritage" style="top: 72.3%; left: 45.1%;">
+                    <span class="pin-dot" aria-hidden="true"></span>
+                    <a href="attractions/fushimi-inari.html" class="pin-label">Fushimi Inari</a>
+                </div>
+
+                <div class="map-marker" data-category="Nature" style="top: 71.2%; left: 44.1%;">
+                    <a href="attractions/arashiyama-grove.html" class="pin-label">Arashiyama</a>
+                    <span class="pin-dot" aria-hidden="true"></span>
+                </div>
+
+                <!-- Fuji & Kanto -->
+                <div class="map-marker" data-category="Viewpoint" style="top: 67.6%; left: 65.4%;">
+                    <a href="attractions/lake-kawaguchiko.html" class="pin-label">Kawaguchiko</a>
+                    <span class="pin-dot" aria-hidden="true"></span>
+                </div>
+
+                <div class="map-marker" data-category="Viewpoint" style="top: 68.2%; left: 66.8%;">
+                    <span class="pin-dot" aria-hidden="true"></span>
+                    <a href="attractions/chureito-pagoda.html" class="pin-label">Chureito</a>
+                </div>
+
+                <div class="map-marker" data-category="Heritage" style="top: 63.6%; left: 72.6%;">
+                    <span class="pin-dot" aria-hidden="true"></span>
+                    <a href="attractions/senso-ji.html" class="pin-label">Senso-ji</a>
+                </div>
+
+                <div class="map-marker" data-category="Urban" style="top: 64.5%; left: 71.1%;">
+                    <a href="attractions/shibuya-crossing.html" class="pin-label">Shibuya</a>
+                    <span class="pin-dot" aria-hidden="true"></span>
+                </div>
+
+                <div class="map-marker" data-category="Food" style="top: 65.2%; left: 72.7%;">
+                    <span class="pin-dot" aria-hidden="true"></span>
+                    <a href="attractions/tsukiji-outer-market.html" class="pin-label">Tsukiji</a>
+                </div>
+            </div>
+        </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Japan Trails. Curated Regional &amp; Cultural Guide.</p>
+  </footer>
+
+  <script>
+    (function () {
+        // 1. Sidebar Search & Category Filtering
+        const searchInput = document.getElementById("map-search");
+        const clearBtn = document.getElementById("map-clear-btn");
+        const filterPills = document.querySelectorAll(".filter-pill");
+        const cards = document.querySelectorAll(".sidebar-card");
+        const markers = document.querySelectorAll(".map-marker");
+        const statusEl = document.getElementById("filter-status");
+        const countEl = document.getElementById("visible-count");
+        const mapPanel = document.getElementById("map-panel");
+
+        let activeCategory = "all";
+
+        function matchesActiveCategory(el) {
+            if (activeCategory === "all") return true;
+            if (activeCategory === "Hidden Gems") return el.dataset.gem === "true";
+            return (el.dataset.category || "") === activeCategory;
+        }
+
+        function applyFilters() {
+            const query = (searchInput.value || "").trim().toLowerCase();
+            let visibleCards = 0;
+
+            cards.forEach((card) => {
+            const searchable = (card.dataset.search || card.textContent || "").toLowerCase();
+            const show = matchesActiveCategory(card) && (!query || searchable.includes(query));
+            card.classList.toggle("is-hidden", !show);
+            if (show) visibleCards += 1;
+            });
+
+            markers.forEach((marker) => {
+            const labelText = (marker.textContent || "").toLowerCase();
+            const show = matchesActiveCategory(marker) && (!query || labelText.includes(query));
+            marker.classList.toggle("is-hidden", !show);
+            });
+
+            const catLabel = activeCategory === "all" ? "All" : activeCategory;
+            statusEl.innerHTML = `Category: <strong>${catLabel}</strong> &bull; Showing <span id="visible-count">${visibleCards}</span> of ${cards.length}`;
+        }
+
+        searchInput.addEventListener("input", applyFilters);
+
+        clearBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            applyFilters();
+            searchInput.focus();
+        });
+
+        filterPills.forEach((pill) => {
+            pill.addEventListener("click", () => {
+            filterPills.forEach((p) => p.classList.remove("is-active"));
+            pill.classList.add("is-active");
+            activeCategory = pill.dataset.category || "all";
+            applyFilters();
+            });
+        });
+
+        // 2. Right-Panel Map Zoom & Drag Pan (Pins stay inside .map-canvas)
+        const viewport = document.getElementById("map-viewport");
+        const canvas = document.getElementById("map-canvas");
+        const zoomInBtn = document.getElementById("zoom-in-btn");
+        const zoomOutBtn = document.getElementById("zoom-out-btn");
+        const zoomResetBtn = document.getElementById("zoom-reset-btn");
+
+        let scale = 1;
+        let tx = 0;
+        let ty = 0;
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+
+        const MIN_SCALE = 1;
+        const MAX_SCALE = 3.5;
+
+        function renderTransform() {
+            if (scale <= 1) {
+                scale = 1;
+                tx = 0;
+                ty = 0;
+            }
+            mapPanel.style.setProperty("--map-scale", String(scale));
+            canvas.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+            zoomResetBtn.textContent = `${Math.round(scale * 100)}%`;
+        }
+
+        function setZoom(nextScale) {
+            scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, nextScale));
+            renderTransform();
+        }
+
+        zoomInBtn.addEventListener("click", () => setZoom(scale + 0.35));
+        zoomOutBtn.addEventListener("click", () => setZoom(scale - 0.35));
+        zoomResetBtn.addEventListener("click", () => setZoom(1));
+
+        viewport.addEventListener(
+            "wheel",
+            (e) => {
+            e.preventDefault();
+            const delta = e.deltaY < 0 ? 0.25 : -0.25;
+            setZoom(scale + delta);
+            },
+            { passive: false }
+        );
+
+        viewport.addEventListener("mousedown", (e) => {
+            if (e.target.closest(".pin-label") || e.target.closest(".zoom-btn")) return;
+            if (scale <= 1) return;
+            isDragging = true;
+            viewport.classList.add("is-dragging");
+            startX = e.clientX - tx;
+            startY = e.clientY - ty;
+        });
+
+        window.addEventListener("mousemove", (e) => {
+            if (!isDragging) return;
+            tx = e.clientX - startX;
+            ty = e.clientY - startY;
+            renderTransform();
+        });
+
+        window.addEventListener("mouseup", () => {
+            if (!isDragging) return;
+            isDragging = false;
+            viewport.classList.remove("is-dragging");
+        });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+.detail-main {
+  width: max(80%, 800px);
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 1rem;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: left;
+  padding: 0.4rem 1rem;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb li + li::before {
+  content: ">";
+  margin-right: 0.4rem;
+  color: oklch(from var(--ContrastC) calc(l + 0.32) c h);
+}
+
+.breadcrumb a {
+  color: oklch(from var(--ContrastC) calc(l + 0.22) c h);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--PrimaryC);
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current="page"] {
+  color: var(--ContrastC);
+  font-weight: 600;
+}
+
+/* JNTO-style Title + Picture */
+.detail-hero {
+  position: relative;
+  height: 380px;
+  background: var(--ContrastC);
+  overflow: hidden;
+}
+
+.detail-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.78;
+}
+
+.detail-title-block {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  color: white;
+  background: linear-gradient(
+    to top,
+    oklch(from var(--ContrastC) l c h / 0.82),
+    oklch(from var(--ContrastC) l c h / 0) 62%
+  );
+}
+
+.detail-meta {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  color: oklch(from var(--PrimaryC) calc(l + 0.35) calc(c * 0.4) h);
+  margin-bottom: 0.25rem;
+}
+
+.detail-title-block h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.1;
+}
+
+/* Content Body */
+.detail-content {
+  background: white;
+  border: 1px solid oklch(from var(--ContrastC) l c h / 0.12);
+  border-top: none;
+  padding: 2rem;
+}
+
+.detail-description {
+  margin: 0 auto;
+  margin-left: 0;
+  max-width: 72ch;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ContrastC);
+}
+
+/* Low-width centered divider */
+.detail-divider {
+  width: calc(100% - 1rem);
+  height: 3px;
+  border: none;
+  background: var(--PrimaryC);
+  margin: 1.75rem auto;
+}
+
+/* Opening Hours & Cost */
+.detail-info {
+  max-width: 640px;
+  margin: 0 auto;
+  margin-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.info-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.info-row dt {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--SecondaryC);
+}
+
+.info-row dd {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--ContrastC);
+}
+
+.detail-photos {
+  margin-top: 2.5rem;
+}
+
+/* Photo Grid (3 to 5 photos) */
+.detail-photos h2 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  color: var(--ContrastC);
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem;
+}
+
+.photo-item {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid oklch(from var(--ContrastC) l c h / 0.14);
+  background: var(--LightC);
+}
+
+.photo-item img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.photo-item:hover img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 640px) {
+  .detail-main {
+    padding: 1rem;
+  }
+
+  .detail-hero {
+    height: 280px;
+  }
+
+  .detail-title-block,
+  .detail-content {
+    padding: 1.25rem;
+  }
+
+  .info-row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
+
+.detail-nearby h2 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  color: var(--ContrastC);
+}
+
+.nearby-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.65rem 1.25rem;
+}
+
+.nearby-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--LightC);
+  border-left: 3px solid var(--SecondaryC);
+}
+
+.nearby-list a {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  color: var(--ContrastC);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nearby-list a:hover {
+  color: var(--PrimaryC);
+  text-decoration: underline;
+}
+
+.nearby-list span {
+  font-size: 0.85rem;
+  color: oklch(from var(--ContrastC) calc(l + 0.24) c h);
+}
+
+.directions-link {
+  color: #9e2a2b;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+
+.directions-link:hover, .directions-link:focus-visible {
+  opacity: 0.8;
+}
